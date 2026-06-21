@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import { Sparkles } from 'lucide-react'
-import CafeScene from './CafeScene.tsx'
+import CafeScene from './3dCafeScene/CafeScene.tsx'
 import type { SceneConfig } from '../sceneConfig.ts'
 
 interface ViewportProps {
@@ -22,7 +22,7 @@ export default function Viewport({ config, selectedId }: ViewportProps) {
   }, [config])
 
   return (
-    <section className="flex-1 relative bg-[#0a0a0a] overflow-hidden">
+    <section className="flex-1 relative bg-[#3c4046] overflow-hidden">
       <div className="absolute top-4 left-4 right-4 z-10 bg-panel/90 border border-gold/30 rounded-lg px-4 py-2.5 backdrop-blur-sm shadow-glow">
         <div className="flex items-center gap-2 mb-1.5">
           <Sparkles size={13} className="text-gold animate-pulse" />
@@ -42,8 +42,8 @@ export default function Viewport({ config, selectedId }: ViewportProps) {
       </div>
 
       <Canvas shadows camera={{ position: [9, 8, 9], fov: 42 }}>
-        <color attach="background" args={['#0a0a0a']} />
-        <fog attach="fog" args={['#0a0a0a', 12, 28]} />
+        <color attach="background" args={['#3c4046']} />
+        <fog attach="fog" args={['#3c4046', 16, 34]} />
         <CafeScene config={config} selectedId={selectedId} />
         <OrbitControls
           minPolarAngle={Math.PI / 5}

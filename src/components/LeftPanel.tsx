@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react'
-import { Sliders, Grid3x3, FolderTree, ChevronRight } from 'lucide-react'
+import { Sliders, Grid3x3, FolderTree, ChevronRight, ChevronLeft, PanelLeft } from 'lucide-react'
 import AccordionSection from './AccordionSection.tsx'
 import Slider from './Slider.tsx'
 import { elementLibrary, sceneTree, type SceneConfig, type SceneTreeNode } from '../sceneConfig.ts'
@@ -38,16 +38,48 @@ interface LeftPanelProps {
   setConfig: Dispatch<SetStateAction<SceneConfig>>
   selectedId: string
   setSelectedId: Dispatch<SetStateAction<string>>
+  isOpen: boolean
+  onToggle: () => void
 }
 
-export default function LeftPanel({ config, setConfig, selectedId, setSelectedId }: LeftPanelProps) {
+export default function LeftPanel({
+  config,
+  setConfig,
+  selectedId,
+  setSelectedId,
+  isOpen,
+  onToggle,
+}: LeftPanelProps) {
   const updateLayout =
     (key: keyof SceneConfig['layout']) =>
     (val: number) =>
       setConfig((c) => ({ ...c, layout: { ...c.layout, [key]: val } }))
 
+  if (!isOpen) {
+    return (
+      <div className="w-10 shrink-0 bg-panel border-r border-border flex flex-col items-center pt-3">
+        <button
+          onClick={onToggle}
+          title="Expand sidebar"
+          className="text-gray-400 hover:text-gold transition-colors p-1.5 rounded hover:bg-white/5"
+        >
+          <PanelLeft size={16} />
+        </button>
+      </div>
+    )
+  }
+
   return (
     <aside className="w-72 shrink-0 bg-panel border-r border-border overflow-y-auto custom-scroll">
+      <div className="flex items-center justify-end px-2 py-1.5 border-b border-border">
+        <button
+          onClick={onToggle}
+          title="Collapse sidebar"
+          className="text-gray-400 hover:text-gold transition-colors p-1 rounded hover:bg-white/5"
+        >
+          <ChevronLeft size={14} />
+        </button>
+      </div>
       <AccordionSection title="Layout Settings" icon={Sliders} defaultOpen>
         <Slider
           label="Space Width"
